@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="style.css">
+
+<!-- Filled Icons -->
+<link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <form action="">
+            <h1>Login</h1>
+            <p class="subtitle">Welcome, Please sign in to continue</p>
+            <div class="input-box">
+                <label for="username" class="sr-only">Username</label>
+                <input id="username" name="username" type="text" placeholder="Username" autocomplete="username" required>
+                <i class="bxf bx-user"></i>
+            </div>
+            <div class="input-box">
+                <label for="password" class="sr-only">Password</label>
+                <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+                <i class="bxf bx-lock"></i>
+            </div>
+            <div class="remember-forgot">
+                <label class="checkbox-label" for="remember-me">
+                    <input id="remember-me" type="checkbox">
+                    <span>Remember me</span>
+                </label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="register-link">
+                <p>Don't have an account? <a href="#">Register</a></p>
+            </div>
+        </form>    
+    </div>
+</body>
+</html>

@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --text-main: #f8fafc;
+    --text-soft: rgba(248, 250, 252, 0.74);
+    --accent: #e2c08d;
+    --accent-strong: #f5d9ab;
+    --card-border: rgba(255, 255, 255, 0.18);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --input-border: rgba(255, 255, 255, 0.18);
+    --input-border-focus: rgba(255, 255, 255, 0.42);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    color: var(--text-main);
+    background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(31, 41, 55, 0.78)),
+        radial-gradient(circle at top left, rgba(226, 192, 141, 0.18), transparent 34%),
+        url(bg.jpg) no-repeat center center / cover;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 18%),
+        radial-gradient(circle at 80% 30%, rgba(226, 192, 141, 0.10), transparent 22%),
+        radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.04), transparent 20%);
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: auto auto 5% -8%;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(226, 192, 141, 0.20), transparent 65%);
+    filter: blur(14px);
+    pointer-events: none;
+}
+
+.wrapper {
+    width: min(420px, 100%);
+    min-height: 500px;
+    padding: 34px 38px;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    color: var(--text-main);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05)),
+        linear-gradient(135deg, rgba(226, 192, 141, 0.08), transparent 45%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.50);
+    animation: panelIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 21px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.wrapper h1 {
+    font-size: 38px;
+    text-align: center;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    color: #ffffff;
+    animation: riseIn 650ms 80ms ease both;
+}
+
+.wrapper .subtitle {
+    text-align: center;
+    color: rgba(248, 250, 252, 0.72);
+    font-size: 14px;
+    margin-bottom: 10px;
+    animation: riseIn 650ms 140ms ease both;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.wrapper .input-box {
+    position: relative;
+    width: 100%;
+    height: 54px;
+    margin: 28px 0;
+    animation: riseIn 650ms ease both;
+}
+
+.wrapper .input-box:nth-of-type(1) {
+    animation-delay: 200ms;
+}
+
+.wrapper .input-box:nth-of-type(2) {
+    animation-delay: 260ms;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    padding: 18px 48px 18px 20px;
+    border: 1px solid var(--input-border);
+    border-radius: 999px;
+    outline: none;
+    background: var(--input-bg);
+    color: #ffffff;
+    font-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.input-box input::placeholder {
+    color: rgba(248, 250, 252, 0.62);
+}
+
+.input-box input:hover,
+.input-box input:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--input-border-focus);
+    box-shadow: 0 0 0 4px rgba(226, 192, 141, 0.12);
+    transform: translateY(-1px);
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--accent-strong);
+    opacity: 0.9;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.input-box input:hover + i,
+.input-box input:focus-visible + i {
+    transform: translateY(-50%) scale(1.04);
+    opacity: 1;
+}
+
+.wrapper .remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: -12px 0 18px;
+    font-size: 14.5px;
+    color: rgba(248, 250, 252, 0.76);
+    animation: riseIn 650ms 320ms ease both;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    display: inline-grid;
+    place-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.checkbox-label input[type="checkbox"]::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    transform: scale(0);
+    transition: transform 0.16s ease;
+    box-shadow: inset 1em 1em #151515;
+    clip-path: polygon(14% 44%, 0 62%, 38% 100%, 100% 20%, 80% 0, 37% 59%);
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+    border-color: rgba(226, 192, 141, 0.9);
+    box-shadow: 0 0 0 4px rgba(226, 192, 141, 0.12);
+}
+
+.checkbox-label input[type="checkbox"]:checked::before {
+    transform: scale(1);
+}
+
+.checkbox-label input[type="checkbox"]:hover,
+.checkbox-label input[type="checkbox"]:focus-visible {
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 0 4px rgba(226, 192, 141, 0.10);
+    transform: translateY(-1px);
+}
+
+.remember-forgot a {
+    color: var(--text-main);
+    text-decoration: none;
+    transition: text-decoration-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.remember-forgot a:hover,
+.remember-forgot a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    color: var(--accent-strong);
+    opacity: 1;
+}
+
+.wrapper .btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+    box-shadow: 0 12px 26px rgba(226, 192, 141, 0.22);
+    cursor: pointer;
+    color: #151515;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    animation: riseIn 650ms 380ms ease both;
+}
+
+.wrapper .btn:hover,
+.wrapper .btn:focus-visible {
+    filter: brightness(1.03);
+    box-shadow: 0 16px 32px rgba(226, 192, 141, 0.28);
+    transform: translateY(-2px);
+}
+
+.wrapper .register-link {
+    margin: 20px 0 15px;
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--text-soft);
+    animation: riseIn 650ms 440ms ease both;
+}
+
+.register-link p a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: text-decoration-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.register-link p a:hover,
+.register-link p a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    color: var(--accent-strong);
+    opacity: 1;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px;
+    }
+
+    .wrapper {
+        min-height: auto;
+        padding: 26px 20px;
+        border-radius: 20px;
+    }
+
+    .wrapper h1 {
+        font-size: 31px;
+    }
+
+    .wrapper .subtitle {
+        font-size: 13px;
+    }
+
+    .wrapper .remember-forgot {
+        flex-wrap: wrap;
+        font-size: 13.5px;
+    }
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
